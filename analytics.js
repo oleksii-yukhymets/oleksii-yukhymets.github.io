@@ -53,9 +53,11 @@
     l: navigator.language || ''
   });
 
-  // Visible time on page.
+  // Visible time on page + "online now" pings every 30 s while the tab is visible.
   var visibleMs = 0;
   var since = document.visibilityState === 'visible' ? Date.now() : 0;
+
+  function elapsed() { return visibleMs + (since ? Date.now() - since : 0); }
 
   function flush() {
     if (since) { visibleMs += Date.now() - since; since = 0; }
@@ -63,9 +65,17 @@
     send({ t: 'leave', pv: pv, d: visibleMs });
   }
 
+  function ping() {
+    if (!since) return;
+    store.setItem('a_last', String(Date.now()));
+    send({ t: 'ping', pv: pv, d: elapsed() });
+  }
+
+  setInterval(ping, 30000);
+
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flush();
-    else since = Date.now();
+    else { since = Date.now(); ping(); }
   });
   window.addEventListener('pagehide', function () { if (since) flush(); });
 })();
