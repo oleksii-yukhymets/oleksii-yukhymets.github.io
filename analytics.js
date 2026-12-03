@@ -53,6 +53,50 @@
     l: navigator.language || ''
   });
 
+  // Track max scroll depth (0-100%) on the current page.
+  var maxScroll = 0;
+  function updateScroll() {
+    var doc = document.documentElement;
+    var total = Math.max(doc.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    var view = window.innerHeight || doc.clientHeight || 0;
+    if (total <= view) { maxScroll = 100; return; }
+    var pct = Math.round(((window.scrollY + view) / total) * 100);
+    if (pct > maxScroll) maxScroll = Math.min(100, pct);
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  // Track key recruiter clicks: Portfolio, Case studies, CV PDF, Email, LinkedIn, Telegram.
+  function classifyClick(a) {
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return null;
+    if (href.indexOf('mailto:') === 0) return 'Email';
+    if (href.indexOf('t.me/') !== -1) return 'Telegram';
+    if (href.indexOf('linkedin.com/in/') !== -1) return 'LinkedIn';
+    if (a.hasAttribute('data-cv') || /\.pdf($|\?)/i.test(href)) return 'CV (PDF)';
+    if (/(^|\/)portfolio\.html($|[?#])/i.test(href)) return 'Portfolio';
+    var m = href.match(/case-([a-z0-9-]+)\.html/i);
+    if (m) return 'Case: ' + m[1];
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var label = classifyClick(a);
+    if (!label) return;
+    store.setItem('a_last', String(Date.now()));
+    send({
+      t: 'click',
+      pv: pv,
+      v: visitor,
+      s: session,
+      p: location.pathname,
+      ev: label,
+      tg: a.getAttribute('href') || ''
+    });
+  }, true);
+
   // Visible time on page + "online now" pings every 30 s while the tab is visible.
   var visibleMs = 0;
   var since = document.visibilityState === 'visible' ? Date.now() : 0;
@@ -61,14 +105,16 @@
 
   function flush() {
     if (since) { visibleMs += Date.now() - since; since = 0; }
+    updateScroll();
     store.setItem('a_last', String(Date.now()));
-    send({ t: 'leave', pv: pv, d: visibleMs });
+    send({ t: 'leave', pv: pv, d: visibleMs, sc: maxScroll });
   }
 
   function ping() {
     if (!since) return;
+    updateScroll();
     store.setItem('a_last', String(Date.now()));
-    send({ t: 'ping', pv: pv, d: elapsed() });
+    send({ t: 'ping', pv: pv, d: elapsed(), sc: maxScroll });
   }
 
   setInterval(ping, 30000);
