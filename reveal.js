@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!('IntersectionObserver' in window)) return;
 
   const SELECTOR = [
-    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'figure', 'img', 'table',
+    '.project', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'figure', 'img', 'table',
     '.section-head', '.cta', '.tags', '.job-years', '.cols > div', '.btn', '.text-link',
   ].join(',');
-  const STAGGER = 70;   // ms between blocks revealed in the same batch
-  const MAX_DELAY = 350;
+  const STAGGER = 40;   // ms between blocks revealed in the same batch
+  const MAX_DELAY = 180;
 
   const candidates = [...document.querySelectorAll(`.container ${SELECTOR.split(',').join(', .container ')}`)]
     .filter((el) => !el.closest('.nav'));
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         el.addEventListener('transitionend', done);
       });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  }, { rootMargin: '0px 0px 40px 0px', threshold: 0.01 });
 
   items.forEach((el) => io.observe(el));
 });

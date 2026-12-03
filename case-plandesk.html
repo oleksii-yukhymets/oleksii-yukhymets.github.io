@@ -10,16 +10,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <script>
     (() => { try { const t = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = t; } catch (e) {} })();
   </script>
   <script src="theme.js?v=2" defer></script>
   <script src="spotlight.js" defer></script>
-  <script src="reveal.js" defer></script>
+  <script src="reveal.js?v=2" defer></script>
   <script src="lightbox.js" defer></script>
-  <script src="i18n-uk.js" defer></script>
-  <script src="i18n-uk-cases.js" defer></script>
+  <script src="i18n-uk.js?v=2" defer></script>
+  <script src="i18n-uk-cases.js?v=2" defer></script>
   <script src="lang.js?v=2" defer></script>
   <style>
     .shot-frame { position: relative; }
@@ -85,14 +85,20 @@
       <div>
         <p class="lead" data-i18n="pd_4">PlanDesk covers invoicing with local tax rules, CRM, a warehouse with OCR scanning, a restaurant POS, booking, loyalty and banking. Developers built it from the founder’s business documentation with AI agents on default shadcn/ui. It worked, but each section had its own buttons, tables and spacing, and to a trained eye it was obvious AI slop.</p>
         <dl class="cs-facts">
-          <div><dt data-i18n="pd_5">Role</dt><dd data-i18n="pd_6">Product Designer / Design Engineer</dd></div>
+          <div><dt data-i18n="pd_5">Role</dt><dd data-i18n="pd_6">Senior Product UX/UI Designer</dd></div>
           <div><dt data-i18n="pd_7">Team</dt><dd data-i18n="pd_8">Founder, full-stack developers</dd></div>
           <div><dt data-i18n="pd_9">Timeline</dt><dd data-i18n="pd_10">March–November 2026</dd></div>
           <div><dt data-i18n="pd_11">Platform</dt><dd data-i18n="pd_12">Web · 25+ sections · 6 languages</dd></div>
-          <div class="cs-facts-wide"><dt data-i18n="cs_stack">Tools &amp; stack</dt><dd><div class="tags"><span class="tag">Figma</span><span class="tag">Claude Code</span><span class="tag">Devin</span></div><div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">tRPC</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Turborepo</span></div></dd></div>
+          <div class="cs-facts-wide"><dt data-i18n="cs_stack">Focus &amp; tools</dt><dd><div class="tags"><span class="tag">Figma</span><span class="tag" data-i18n="tg_ds">Design system</span><span class="tag">B2B SaaS</span><span class="tag" data-i18n="tg_ai_proto">AI prototyping</span><span class="tag" data-i18n="tg_qa">Design QA</span></div></dd></div>
         </dl>
       </div>
     </section>
+
+    <ul class="cs-stats cs-stats-wide">
+      <li data-i18n="pd_st1"><strong>25+</strong><span>Product modules unified<br>into one design language</span></li>
+      <li data-i18n="pd_st2"><strong>6</strong><span>Languages supported across<br>tables, forms &amp; states</span></li>
+      <li data-i18n="pd_st3"><strong>1 system</strong><span>Reusable UI rules shared<br>by designers &amp; engineers</span></li>
+    </ul>
 
     <figure class="shot">
         <figcaption><strong data-i18n="pd_13">Before: one of many issues like this. The year list covered the whole filter panel.</strong></figcaption>
@@ -162,7 +168,7 @@
     <section class="cs-row">
       <h2 data-i18n="pd_29">Result</h2>
       <div>
-        <p class="lead" data-i18n="pd_30">One design language across 25+ sections and 6 languages. Screens went through VQS tests, a check in a real browser with Chrome DevTools MCP and my own review. Sections built after the system arrived were consistent from the start.</p>
+        <p class="lead" data-i18n="pd_30">One unified design language across 25+ sections and 6 languages. Every screen went through thorough design QA and visual consistency checks in real browsers, so new modules shipped clean and consistent from day one.</p>
       </div>
     </section>
 
@@ -172,6 +178,17 @@
     <a href="case-shipstage.html" class="next">
       <div class="next-card next-card-img"><img src="images/cases/shipstage/01.jpg" alt="" loading="lazy"><span>ShipStage →</span></div>
     </a>
+
+    <section class="case-cta">
+      <div>
+        <h3 data-i18n="cs_cta_title">Looking for a Senior Product Designer?</h3>
+        <p data-i18n="cs_cta_sub">Open to remote roles in fintech, B2B SaaS, and AI-assisted product teams.</p>
+      </div>
+      <div class="case-cta-actions">
+        <a class="btn" href="mailto:alexey.yukhimets@gmail.com" data-i18n="cs_cta_email">Email me</a>
+        <a class="btn-ghost" href="CV%20Oleksii%20Yukhymets,%20UX-UI%20Product%20Designer.pdf" data-cv target="_blank" rel="noopener" data-i18n="l_cv_dl">Download CV (PDF)</a>
+      </div>
+    </section>
 
     <div class="thanks">
       <div class="socials">

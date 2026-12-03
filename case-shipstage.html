@@ -10,16 +10,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <script>
     (() => { try { const t = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = t; } catch (e) {} })();
   </script>
   <script src="theme.js?v=2" defer></script>
   <script src="spotlight.js" defer></script>
-  <script src="reveal.js" defer></script>
+  <script src="reveal.js?v=2" defer></script>
   <script src="lightbox.js" defer></script>
-  <script src="i18n-uk.js" defer></script>
-  <script src="i18n-uk-cases.js" defer></script>
+  <script src="i18n-uk.js?v=2" defer></script>
+  <script src="i18n-uk-cases.js?v=2" defer></script>
   <script src="lang.js?v=2" defer></script>
   <style>
     .shot-accent { background: linear-gradient(160deg, #3f3485 0%, #5547ab 100%); }
@@ -88,11 +88,11 @@
       <div>
         <p class="lead" data-i18n="ss_25">ShipStage is a back office for online shops that ship parcels with several carriers (UPS, DHL, GLS, IDS): create and pay for shipments from one balance, track them, schedule pickups and handle returns. I redesigned the whole dashboard and rebuilt its frontend from scratch.</p>
         <dl class="cs-facts">
-          <div><dt data-i18n="ss_26">Role</dt><dd data-i18n="ss_27">Product Designer &amp; Frontend Developer</dd></div>
-          <div><dt data-i18n="ss_28">Scope</dt><dd data-i18n="ss_29">UX/UI, information architecture, design system, frontend</dd></div>
+          <div><dt data-i18n="ss_26">Role</dt><dd data-i18n="ss_27">Senior Product UX/UI Designer</dd></div>
+          <div><dt data-i18n="ss_28">Scope</dt><dd data-i18n="ss_29">UX/UI, information architecture, design system, interactive prototypes</dd></div>
           <div><dt data-i18n="ss_30">Timeline</dt><dd data-i18n="ss_31">September 2026 to release</dd></div>
           <div><dt data-i18n="ss_32">Platform</dt><dd data-i18n="ss_33">Web · B2B SaaS back office · EN / DE · light &amp; dark</dd></div>
-          <div class="cs-facts-wide"><dt data-i18n="cs_stack">Tools &amp; stack</dt><dd><div class="tags"><span class="tag">Figma</span><span class="tag">Claude Code</span><span class="tag">Devin</span></div><div class="tags"><span class="tag">Next.js</span><span class="tag">tRPC</span><span class="tag">TanStack Query</span><span class="tag">shadcn/ui</span><span class="tag">Tailwind</span><span class="tag">Django REST</span></div></dd></div>
+          <div class="cs-facts-wide"><dt data-i18n="cs_stack">Focus &amp; tools</dt><dd><div class="tags"><span class="tag">Figma</span><span class="tag" data-i18n="tg_ds">Design system</span><span class="tag" data-i18n="tg_ia">Information architecture</span><span class="tag" data-i18n="tg_data_ui">Data-heavy UI</span><span class="tag" data-i18n="tg_ai_proto">AI prototyping</span></div></dd></div>
         </dl>
       </div>
     </section>
@@ -116,7 +116,7 @@
           <li data-i18n="ss_40"><strong>New information architecture.</strong> Navigation rebuilt around merchant jobs: Dashboard, Packages (Unpaid, Completed, Cart, Import CSV), Create shipment, Pickups, Finance, Return Portal, Settings.</li>
           <li data-i18n="ss_41"><strong>New visual language and design system.</strong> Shared components and tokens, light and dark themes, English and German. Empty, error and loading states designed as part of the product.</li>
           <li data-i18n="ss_42"><strong>Work that waits is surfaced.</strong> What needs the merchant’s attention shows up on the dashboard instead of being buried in sections.</li>
-          <li data-i18n="ss_43"><strong>New frontend architecture.</strong> Next.js 16, React 19 and TypeScript with a tRPC layer in front of the Django REST API, TanStack Query for data, shadcn/ui and Tailwind 4 for the UI.</li>
+          <li data-i18n="ss_43"><strong>Interactive prototypes &amp; design-to-code handoff.</strong> Validated key merchant flows on real API data and delivered reusable UI components closely with engineering.</li>
         </ol>
       </div>
     </section>
@@ -124,15 +124,15 @@
     <section class="cs-row">
       <h2 data-i18n="ss_44">Results</h2>
       <div>
-        <p class="lead" data-i18n="ss_45">I redesigned the whole back office and rebuilt it on a modern stack. The new version is in its final stage before release.</p>
+        <p class="lead" data-i18n="ss_45">Redesigned the entire B2B back office around high-volume merchant workflows, ready for release across English and German markets.</p>
         <div class="cols">
           <div>
             <h3 data-i18n="ss_46">Design</h3>
             <ul><li data-i18n="ss_47">Information architecture</li><li data-i18n="ss_48">Navigation</li><li data-i18n="ss_49">Design system</li><li data-i18n="ss_50">UI, light &amp; dark</li></ul>
           </div>
           <div>
-            <h3 data-i18n="ss_51">Frontend</h3>
-            <ul><li data-i18n="ss_52">Next.js · React · TypeScript</li><li data-i18n="ss_53">tRPC · TanStack Query</li><li data-i18n="ss_54">shadcn/ui · Tailwind</li></ul>
+            <h3 data-i18n="ss_51">UX &amp; Systems</h3>
+            <ul><li data-i18n="ss_52">Reusable component library</li><li data-i18n="ss_53">Empty, loading &amp; error states</li><li data-i18n="ss_54">Interactive prototypes</li></ul>
           </div>
           <div>
             <h3 data-i18n="ss_55">Localisation</h3>
@@ -195,6 +195,17 @@
     <a href="case-zyva.html" class="next">
       <div class="next-card next-card-img"><img src="images/cases/zyva/01.jpg" alt="" loading="lazy"><span>Zyva →</span></div>
     </a>
+
+    <section class="case-cta">
+      <div>
+        <h3 data-i18n="cs_cta_title">Looking for a Senior Product Designer?</h3>
+        <p data-i18n="cs_cta_sub">Open to remote roles in fintech, B2B SaaS, and AI-assisted product teams.</p>
+      </div>
+      <div class="case-cta-actions">
+        <a class="btn" href="mailto:alexey.yukhimets@gmail.com" data-i18n="cs_cta_email">Email me</a>
+        <a class="btn-ghost" href="CV%20Oleksii%20Yukhymets,%20UX-UI%20Product%20Designer.pdf" data-cv target="_blank" rel="noopener" data-i18n="l_cv_dl">Download CV (PDF)</a>
+      </div>
+    </section>
 
     <div class="thanks">
       <div class="socials">
