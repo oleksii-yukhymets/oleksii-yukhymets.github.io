@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="diagrams.css?v=5">
   <script>
     (() => { try { const t = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = t; } catch (e) {} })();
   </script>
@@ -19,7 +20,7 @@
   <script src="reveal.js?v=2" defer></script>
   <script src="lightbox.js" defer></script>
   <script src="i18n-uk.js?v=2" defer></script>
-  <script src="i18n-uk-cases.js?v=2" defer></script>
+  <script src="i18n-uk-cases.js?v=10" defer></script>
   <script src="lang.js?v=2" defer></script>
   <style>
     .shot-accent { background: linear-gradient(160deg, #3f3485 0%, #5547ab 100%); }
@@ -64,7 +65,7 @@
     <a href="portfolio.html" class="back-link"><span aria-hidden="true">←</span> <span data-i18n="l_back">Back</span></a>
 
     <header class="cs-hero">
-      <h1 data-i18n="ss_23">Redesigned and rebuilt <a href="https://shipstage.com/en" class="u" target="_blank" rel="noopener">ShipStage</a>, a multi-carrier shipping back office <span class="dim">(web)</span>: new navigation, UI and frontend on top of the existing API.</h1>
+      <h1 data-i18n="ss_23">Redesigned and rebuilt <a href="https://shipstage.com/en" class="u" target="_blank" rel="noopener">ShipStage</a>, a multi-carrier shipping back office <span class="dim">(web)</span>: new navigation architecture, UI, frontend and a design system in Storybook, on top of the existing API.</h1>
     </header>
 
     <!-- Replace .shot inner text with <img src="images/cases/shipstage/01.jpg" alt="..."> -->
@@ -86,7 +87,7 @@
     <section class="cs-row">
       <h2 data-i18n="ss_24">Overview</h2>
       <div>
-        <p class="lead" data-i18n="ss_25">ShipStage is a back office for online shops that ship parcels with several carriers (UPS, DHL, GLS, IDS): create and pay for shipments from one balance, track them, schedule pickups and handle returns. I redesigned the whole dashboard and rebuilt its frontend from scratch.</p>
+        <p class="lead" data-i18n="ss_25">ShipStage is a back office for online shops that ship parcels with several carriers (UPS, DHL, GLS, IDS): create and pay for shipments from one balance, track them, schedule pickups and handle returns. I redesigned the whole dashboard and rebuilt its frontend from scratch, on top of a design system that I documented in Storybook: tokens, components and page patterns with usage rules for every one.</p>
         <dl class="cs-facts">
           <div><dt data-i18n="ss_26">Role</dt><dd data-i18n="ss_27">Senior Product UX/UI Designer</dd></div>
           <div><dt data-i18n="ss_28">Scope</dt><dd data-i18n="ss_29">UX/UI, information architecture, design system, interactive prototypes</dd></div>
@@ -110,37 +111,136 @@
     </section>
 
     <section class="cs-row">
+      <h2 data-i18n="ss_60">Research</h2>
+      <div>
+        <ol class="cs-list">
+          <li data-i18n="ss_61"><strong>Talks with the CEO.</strong> He brought what support hears from merchants every day: where they get stuck, what they ask about, which screens they avoid.</li>
+          <li data-i18n="ss_62"><strong>Audit of the old interface.</strong> Went through every section and listed the problems screen by screen. The main ones are in the before and after pairs below.</li>
+          <li data-i18n="ss_63"><strong>Competitor review.</strong> Looked at how other shipping back offices organise packages, pickups, prices and returns, and which patterns merchants already know.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cs-row">
       <h2 data-i18n="ss_39">Solution</h2>
       <div>
         <ol class="cs-list">
-          <li data-i18n="ss_40"><strong>New information architecture.</strong> Navigation rebuilt around merchant jobs: Dashboard, Packages (Unpaid, Completed, Cart, Import CSV), Create shipment, Pickups, Finance, Return Portal, Settings.</li>
-          <li data-i18n="ss_41"><strong>New visual language and design system.</strong> Shared components and tokens, light and dark themes, English and German. Empty, error and loading states designed as part of the product.</li>
+          <li data-i18n="ss_40"><strong>New information architecture.</strong> Navigation rebuilt around merchant jobs: daily work, setup that is done once, returns and the account. The map is below.</li>
+          <li data-i18n="ss_41"><strong>New visual language and a documented design system.</strong> Tokens, shared components and page patterns with usage rules, published as a <a href="https://shipstage-storybook.vercel.app" class="u" target="_blank" rel="noopener">Storybook</a>. Light and dark themes, English and German. Empty, error and loading states designed as part of the product.</li>
           <li data-i18n="ss_42"><strong>Work that waits is surfaced.</strong> What needs the merchant’s attention shows up on the dashboard instead of being buried in sections.</li>
           <li data-i18n="ss_43"><strong>Interactive prototypes &amp; design-to-code handoff.</strong> Validated key merchant flows on real API data and delivered reusable UI components closely with engineering.</li>
         </ol>
       </div>
     </section>
 
-    <section class="cs-row">
-      <h2 data-i18n="ss_44">Results</h2>
-      <div>
-        <p class="lead" data-i18n="ss_45">Redesigned the entire B2B back office around high-volume merchant workflows, ready for release across English and German markets.</p>
-        <div class="cols">
-          <div>
-            <h3 data-i18n="ss_46">Design</h3>
-            <ul><li data-i18n="ss_47">Information architecture</li><li data-i18n="ss_48">Navigation</li><li data-i18n="ss_49">Design system</li><li data-i18n="ss_50">UI, light &amp; dark</li></ul>
+    <h2 class="cs-section" data-i18n="ss_64">Information architecture</h2>
+    <figure class="diag">
+      <figcaption><strong data-i18n="ss_65">Navigation grouped by how often the merchant needs each part</strong><span data-i18n="ss_66">Daily work stays in the main list, setup that is done once moves into its own group, and the return queue sits next to its settings. Create shipment is always one click away. This is the final version; the earlier versions were worked out in FigJam.</span></figcaption>
+      <div class="ia">
+        <div class="ia-root"><span class="ia-root-main"><span class="node node-root">ShipStage</span><span class="ia-pin"><span class="node node-cta">+ Create shipment</span></span></span></div>
+        <div class="ia-cols">
+          <div class="ia-col">
+            <div class="ia-group"><b>Main</b><small data-i18n="ss_67">daily work</small></div>
+            <ul class="ia-tree">
+              <li><span class="node">Dashboard</span></li>
+              <li><span class="node">Packages</span><ul><li>Unpaid</li><li>Completed</li><li>Import CSV</li></ul></li>
+              <li><span class="node">Pickups</span></li>
+              <li><span class="node">Our Prices</span><ul><li>Price calculator</li><li>Price list</li></ul></li>
+              <li><span class="node">Statistics</span></li>
+              <li><span class="node">Finance</span><ul><li>Invoices</li><li>Payment details</li><li>Surcharges</li></ul></li>
+            </ul>
           </div>
-          <div>
-            <h3 data-i18n="ss_51">UX &amp; Systems</h3>
-            <ul><li data-i18n="ss_52">Reusable component library</li><li data-i18n="ss_53">Empty, loading &amp; error states</li><li data-i18n="ss_54">Interactive prototypes</li></ul>
+          <div class="ia-col">
+            <div class="ia-group"><b>Shipping Setup</b><small data-i18n="ss_68">set up once</small></div>
+            <ul class="ia-tree">
+              <li><span class="node">Shipment Defaults</span></li>
+              <li><span class="node">Shipping Rules</span></li>
+              <li><span class="node">Addresses</span></li>
+              <li><span class="node">Print Settings</span></li>
+              <li><span class="node">Customer Notifications</span></li>
+            </ul>
           </div>
-          <div>
-            <h3 data-i18n="ss_55">Localisation</h3>
-            <ul><li data-i18n="ss_56">English</li><li data-i18n="ss_57">German</li></ul>
+          <div class="ia-col">
+            <div class="ia-group"><b>Return Portal</b><small data-i18n="ss_69">queue and its setup</small></div>
+            <ul class="ia-tree">
+              <li><span class="node">Return Requests</span></li>
+              <li><span class="node">Return Settings</span></li>
+              <li><span class="node">Return Rules</span></li>
+            </ul>
+          </div>
+          <div class="ia-col">
+            <div class="ia-group"><b>Account</b><small data-i18n="ss_70">profile menu</small></div>
+            <ul class="ia-tree">
+              <li><span class="node">Profile</span></li>
+              <li><span class="node">Preferences</span></li>
+              <li><span class="node">Integration / API</span></li>
+              <li><span class="node">Contact Us</span></li>
+            </ul>
           </div>
         </div>
+        <div class="ia-note">
+          <div data-i18n="ss_71"><b>Our Prices moved into the main list.</b> Merchants quote a parcel before creating it many times a day, so the calculator sits with the work, not in the profile menu.</div>
+          <div data-i18n="ss_72"><b>Setup out of the way.</b> Defaults, rules, addresses and print settings are configured once and then rarely opened, so they live in one collapsible group.</div>
+          <div data-i18n="ss_73"><b>Returns in one place.</b> Incoming return requests and the portal settings are in the same group, so the merchant does not jump between sections.</div>
+        </div>
       </div>
-    </section>
+    </figure>
+
+    <h2 class="cs-section" data-i18n="ss_74">System architecture</h2>
+    <figure class="diag">
+      <figcaption><strong data-i18n="ss_75">A new back office on top of the existing API</strong><span data-i18n="ss_76">I redesigned and rebuilt the part merchants work in. The backend and the partner connections stayed as they were: the new frontend fits the API as it is.</span></figcaption>
+      <div class="arch arch-3">
+        <div class="layer is-new">
+          <div class="layer-head"><span class="tag-new" data-i18n="ss_77">New</span><b data-i18n="ss_78">Back office</b><small data-i18n="ss_79">what merchants see and use</small></div>
+          <ul>
+            <li><strong data-i18n="ss_80">Information architecture</strong><span data-i18n="ss_81">navigation by merchant jobs</span></li>
+            <li><strong data-i18n="ss_82">Design system</strong><span data-i18n="ss_83">components and tokens, light and dark</span></li>
+            <li><strong>EN / DE</strong><span data-i18n="ss_84">two languages</span></li>
+            <li><strong>Next.js · React</strong><span data-i18n="ss_85">built in code</span></li>
+          </ul>
+        </div>
+        <div class="arrow"><i></i></div>
+        <div class="layer">
+          <div class="layer-head"><span class="tag-old" data-i18n="ss_88">Existing</span><b>Django REST API</b><small data-i18n="ss_89">kept as is</small></div>
+          <ul>
+            <li><strong data-i18n="ss_90">Shipments</strong><span data-i18n="ss_91">packages, pickups, prices, labels</span></li>
+            <li><strong data-i18n="ss_92">Money</strong><span data-i18n="ss_93">balance, invoices, surcharges</span></li>
+            <li><strong data-i18n="ss_94">Returns</strong><span data-i18n="ss_95">portal, requests, rules</span></li>
+          </ul>
+        </div>
+        <div class="arrow"><i></i></div>
+        <div class="layer">
+          <div class="layer-head"><span class="tag-old" data-i18n="ss_98">External</span><b data-i18n="ss_99">Partners</b><small data-i18n="ss_100">connected by the backend</small></div>
+          <ul>
+            <li><strong data-i18n="ss_101">Carriers</strong><span>DHL · UPS · GLS · TNT · IDS</span></li>
+            <li><strong data-i18n="ss_102">Shops and marketplaces</strong><span>Shopify · Amazon · eBay · OTTO</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="arch-legend"><span><span class="tag-new" data-i18n="ss_104">New</span><span data-i18n="ss_105">redesigned and rebuilt</span></span><span><span class="tag-old" data-i18n="ss_106">Existing</span><span data-i18n="ss_107">unchanged</span></span></div>
+    </figure>
+
+    <div class="cs-section-row">
+      <h2 class="cs-section" data-i18n="ss_110">Design system</h2>
+      <a class="btn-pill" href="https://shipstage-storybook.vercel.app" target="_blank" rel="noopener"><span data-i18n="ss_119">Design system</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+
+    <figure class="shot">
+      <figcaption><strong data-i18n="ss_111">Documented in Storybook</strong><span data-i18n="ss_112">Tokens, components and patterns of the back office in one place, with usage rules on every page: guidelines, foundations, components, patterns. The stories render the production components with the same tokens and copy.</span></figcaption>
+      <div class="shot-frame" style="aspect-ratio:auto"><img src="images/cases/shipstage/ds-01.jpg" alt="ShipStage design system in Storybook: the colour tokens page" width="1920" height="1200" loading="lazy" style="height:auto"></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><strong data-i18n="ss_113">One rule for every state</strong><span data-i18n="ss_114">Rest, hover, focus, pressed and disabled look the same across all controls. Errors are set through aria-invalid, focus is a soft 3px ring that is visible on any surface.</span></figcaption>
+      <div class="shot-frame" style="aspect-ratio:auto"><img src="images/cases/shipstage/ds-02.jpg" alt="Interaction states matrix for buttons and form fields" width="1920" height="1080" loading="lazy" style="height:auto"></div>
+    </figure>
+    <figure class="shot">
+      <figcaption><strong data-i18n="ss_115">Tables built for scanning</strong><span data-i18n="ss_116">Carrier status codes become one set of text badges, tags are named chips, a row with an error gets a red edge and the message under its status instead of a tinted row.</span></figcaption>
+      <div class="shot-frame" style="aspect-ratio:auto"><img src="images/cases/shipstage/ds-03.jpg" alt="Recent shipments table with status badges, tags and an error row" width="1920" height="824" loading="lazy" style="height:auto"></div>
+    </figure>
+    <figure class="shot shot-accent">
+      <figcaption><strong data-i18n="ss_117">A page from the blocks alone</strong><span data-i18n="ss_118">The dashboard assembled only from documented blocks, in the dark theme. Every colour is a token with a light and a dark value, so dark mode needs no extra work per screen.</span></figcaption>
+      <div class="shot-frame" style="aspect-ratio:auto"><img src="images/cases/shipstage/ds-04.jpg" alt="Dashboard in dark theme assembled from design system blocks" width="1920" height="1656" loading="lazy" style="height:auto"></div>
+    </figure>
 
     <h2 class="cs-section" data-i18n="ss_58">Before &amp; after</h2>
 
@@ -189,6 +289,27 @@
       <div class="shot-frame"><img class="fit" src="images/cases/shipstage/after-05.jpg" alt="New return portal settings" width="1440" height="900" loading="lazy"></div>
     </figure>
 
+    <section class="cs-row">
+      <h2 data-i18n="ss_44">Results</h2>
+      <div>
+        <p class="lead" data-i18n="ss_45">Redesigned the entire B2B back office around high-volume merchant workflows, ready for release across English and German markets.</p>
+        <div class="cols">
+          <div>
+            <h3 data-i18n="ss_46">Design</h3>
+            <ul><li data-i18n="ss_47">Information architecture</li><li data-i18n="ss_48">Navigation</li><li data-i18n="ss_49">Design system</li><li data-i18n="ss_50">UI, light &amp; dark</li></ul>
+          </div>
+          <div>
+            <h3 data-i18n="ss_51">UX &amp; Systems</h3>
+            <ul><li data-i18n="ss_52">Reusable component library</li><li data-i18n="ss_53">Empty, loading &amp; error states</li><li data-i18n="ss_54">Interactive prototypes</li></ul>
+          </div>
+          <div>
+            <h3 data-i18n="ss_55">Localisation</h3>
+            <ul><li data-i18n="ss_56">English</li><li data-i18n="ss_57">German</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <hr class="divider">
 
     <!-- Next project -->
@@ -196,16 +317,6 @@
       <div class="next-card next-card-img"><img src="images/cases/zyva/01.jpg" alt="" loading="lazy"><span>Zyva →</span></div>
     </a>
 
-    <section class="case-cta">
-      <div>
-        <h3 data-i18n="cs_cta_title">Looking for a Senior Product Designer?</h3>
-        <p data-i18n="cs_cta_sub">Open to remote roles in fintech, B2B SaaS, and AI-assisted product teams.</p>
-      </div>
-      <div class="case-cta-actions">
-        <a class="btn" href="mailto:alexey.yukhimets@gmail.com" data-i18n="cs_cta_email">Email me</a>
-        <a class="btn-ghost" href="CV%20Oleksii%20Yukhymets,%20UX-UI%20Product%20Designer.pdf" data-cv target="_blank" rel="noopener" data-i18n="l_cv_dl">Download CV (PDF)</a>
-      </div>
-    </section>
 
     <div class="thanks">
       <div class="socials">
