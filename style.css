@@ -35,9 +35,9 @@
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { overflow-x: clip; }
 /* Fine grain on the page background only. It sits under all content, so cards and frames stay clean. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); background-size: 220px 220px; opacity: .07; }
-[data-theme="light"] body::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: .06; }
-@media print { body::before { display: none; } }
+body::before, .nav::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); background-size: 220px 220px; opacity: .07; }
+[data-theme="light"] body::before, [data-theme="light"] .nav::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: .06; }
+@media print { body::before, .nav::after { display: none; } }
 
 
 body {
@@ -56,12 +56,12 @@ img { max-width: 100%; display: block; }
 .container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 
 /* Nav */
-.nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; font-size: 14px; position: sticky; top: 0; }
-/* Sticky header backdrop: full-width frosted glass covering the entire nav bar,
-   fading out smoothly below the text. Kept in root stacking context so .theme-toggle stays above .theme-curtain. */
-.nav::before { content: ""; position: absolute; top: 0; bottom: -16px; left: 50%; width: 100vw; transform: translateX(-50%); z-index: 10; pointer-events: none; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; font-size: 14px; position: sticky; top: 0; z-index: 100; }
+/* Full-width translucent backdrop blurs scrolling content below the header. */
+.nav::before { content: ""; position: absolute; inset: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: 0; pointer-events: none; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background-color .3s ease; }
+.nav::after { position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); z-index: 1; }
 .nav > *, .nav .right > * { position: relative; z-index: 11; }
-.nav .theme-toggle { z-index: 9999; } /* stays above .theme-curtain */
+.nav .theme-toggle { z-index: 9999; }
 .nav .links { display: flex; gap: 24px; }
 .nav .logo { color: var(--text); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
 .nav .logo:hover { opacity: .8; }
