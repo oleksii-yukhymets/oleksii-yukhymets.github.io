@@ -20,15 +20,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>
     (() => { try { const t = localStorage.getItem('theme') || 'dark'; document.documentElement.dataset.theme = t; } catch (e) {} })();
   </script>
   <script src="theme.js?v=2" defer></script>
   <script src="spotlight.js" defer></script>
   <script src="reveal.js?v=2" defer></script>
-  <script src="i18n-uk.js?v=2" defer></script>
+  <script src="i18n-uk.js?v=5" defer></script>
   <script src="lang.js?v=2" defer></script>
+  <script src="contact-modal.js?v=1" defer></script>
   <script src="analytics.js" data-endpoint="https://portfolio-analytics.gocaseify.workers.dev/collect" defer></script>
 </head>
 <body data-page="portfolio">
@@ -67,6 +68,7 @@
             <div>
               <h3>PlanDesk</h3>
               <div class="meta" data-i18n="dm_pd">B2B SaaS · Fintech</div>
+              <p class="project-desc" data-i18n="sw_pd">Unified 25+ modules of an AI-agent-built B2B SaaS app (6 languages): enforceable design system rules in code, rebuilt screens, and browser design QA.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/plandesk/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -74,6 +76,7 @@
             <div>
               <h3>ShipStage</h3>
               <div class="meta" data-i18n="dm_ss">B2B SaaS · Logistics · E-commerce</div>
+              <p class="project-desc" data-i18n="sw_ss">Full B2B shipping back-office redesign: rebuilt information architecture, Next.js/React frontend, and a documented Storybook design system on top of an existing API.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/shipstage/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -81,6 +84,7 @@
             <div>
               <h3>Zyva</h3>
               <div class="meta" data-i18n="dm_mh">Healthcare</div>
+              <p class="project-desc" data-i18n="p_mh">Health app that connects DNA, blood biomarkers and wearables: lab uploads, supplement scanning and an AI assistant. Native iOS and Android.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/zyva/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -93,6 +97,7 @@
             <div>
               <h3>Amabit</h3>
               <div class="meta" data-i18n="dm_am">Crypto · Fintech</div>
+              <p class="project-desc" data-i18n="sw_am">Crypto trading terminal with Binance, OKX &amp; Bybit integrations, PAMM accounts and a custom Figma design system built from scratch.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/amabit/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -100,6 +105,7 @@
             <div>
               <h3>Visual No-Code Bot Builder</h3>
               <div class="meta" data-i18n="dm_mb">Crypto · SaaS</div>
+              <p class="project-desc" data-i18n="p_mb">Visual no-code bot builder: traders assemble automated crypto strategies from blocks and run them via API on their own accounts across different exchanges.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/bot-builder/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -112,6 +118,7 @@
             <div>
               <h3>S-Wallet</h3>
               <div class="meta" data-i18n="dm_sw">Crypto · Fintech</div>
+              <p class="project-desc" data-i18n="sw_sw">Full iOS &amp; Android redesign of a crypto and fiat wallet. App Store &amp; Google Play rating grew from 3.8 to 4.8.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/swallet/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -119,6 +126,7 @@
             <div>
               <h3>CRM Payment System</h3>
               <div class="meta" data-i18n="dm_cp">Fintech · B2B</div>
+              <p class="project-desc" data-i18n="p_cp">Admin panel for a Swiss payment system: 8 sections and 80+ screens designed in 3 months on the MUI React design system.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/crm-payment/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -126,6 +134,7 @@
             <div>
               <h3>CRM / ERP for Telecom &amp; Web3</h3>
               <div class="meta" data-i18n="dm_ce">Telecom · Web3 · B2B</div>
+              <p class="project-desc" data-i18n="p_ce">One admin panel for three platforms (an eSIM app, a crypto game and an NFT marketplace): 300+ screens, analytics and tokenomics management.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/crm-erp/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -133,6 +142,7 @@
             <div>
               <h3>EvoSim</h3>
               <div class="meta" data-i18n="dm_ev">Web3 · Telecom · GameFi</div>
+              <p class="project-desc" data-i18n="p_ev">Gamified mobile app where users earn tokens and NFTs for using mobile data. Part of the EvoSim Universe, together with an eSIM app and an NFT marketplace.</p>
             </div>
             <div class="cover cover-img"><img src="images/cases/evosim/01.jpg" alt="" loading="lazy"></div>
           </a>
@@ -153,13 +163,12 @@
       </div>
       <div>
         <h4 data-i18n="lg_title">Languages</h4>
-        <div class="item"><span data-i18n="lg_en">English</span><span data-i18n="lg_en_l">Working proficiency</span></div>
+        <div class="item"><span data-i18n="lg_en">English</span><span data-i18n="lg_en_l">Intermediate</span></div>
         <div class="item"><span data-i18n="lg_uk">Ukrainian</span><span data-i18n="lg_native">Native</span></div>
-        <div class="item"><span data-i18n="lg_ru">Russian</span><span data-i18n="lg_native">Native</span></div>
       </div>
       <div>
         <h4 data-i18n="loc_title">Location</h4>
-        <div class="item"><span data-i18n="loc_city">Kyiv, Ukraine</span><span data-i18n="loc_tz">UTC+2 · Remote</span></div>
+        <div class="item"><span data-i18n="loc_city">Remote · EU / Worldwide</span><span data-i18n="loc_tz">UTC+2 · CET-friendly</span></div>
       </div>
     </footer>
 
